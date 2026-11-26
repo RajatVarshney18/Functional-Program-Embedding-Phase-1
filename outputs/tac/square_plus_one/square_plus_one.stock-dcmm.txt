@@ -1,0 +1,24 @@
+
+cmm:
+(data)
+(data
+ int 3063
+ "camlSquare_plus_one__1":
+ addr "camlSquare_plus_one__square_plus_one_267"
+ int 72057594037927941)
+(data int 1792 global "camlSquare_plus_one" "camlSquare_plus_one": int 1)
+(data
+ global "camlSquare_plus_one__gc_roots"
+ "camlSquare_plus_one__gc_roots":
+ addr "camlSquare_plus_one"
+ int 0)
+(function{examples/square_plus_one.ml:1,20-64} camlSquare_plus_one__square_plus_one_267
+     (x/269: val)
+ (let y/270 (+ x/269 2) (+ (* (+ y/270 -1) (>>s y/270 1)) 1)))
+
+(function camlSquare_plus_one__entry ()
+ (let square_plus_one/267 "camlSquare_plus_one__1"
+   (store val(root-init) "camlSquare_plus_one" square_plus_one/267))
+ 1)
+
+(data)

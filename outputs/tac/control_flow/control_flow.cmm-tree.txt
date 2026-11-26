@@ -1,0 +1,136 @@
+; OCaml 4.14.2 structured Cmm; parameter annotations are Cmm machine types
+
+Cdata
+
+Cdata
+  Cdefine_symbol camlControl_flow__4
+  Cint 23
+  Cint 35
+  Cint 47
+  Cint 63
+
+Cdata
+  Cint 4087
+  Cdefine_symbol camlControl_flow__3
+  Csymbol_address caml_curry2
+  Cint 144115188075855879
+  Csymbol_address camlControl_flow__value_join_267
+
+Cdata
+  Cint 3063
+  Cdefine_symbol camlControl_flow__2
+  Csymbol_address camlControl_flow__handle_272
+  Cint 72057594037927941
+
+Cdata
+  Cint 3063
+  Cdefine_symbol camlControl_flow__1
+  Csymbol_address camlControl_flow__switch_275
+  Cint 72057594037927941
+
+Cdata
+  Cint 3840
+  Cglobal_symbol camlControl_flow
+  Cdefine_symbol camlControl_flow
+  Cint 1
+  Cint 1
+  Cint 1
+
+Cdata
+  Cglobal_symbol camlControl_flow__gc_roots
+  Cdefine_symbol camlControl_flow__gc_roots
+  Csymbol_address camlControl_flow
+  Cint 0
+
+Cfunction camlControl_flow__value_join_267 (b_269: Val, x_270: Val) {examples/control_flow.ml:1,15-68}
+  Clet y_271
+    Cifthenelse (condition, then, else)
+      Cop Ccmpi(Cne)
+        Cvar b_269
+        Cconst_int 1
+      Cop Caddi {examples/control_flow.ml:2,20-25}
+        Cvar x_270
+        Cconst_int 4
+      Cop Caddi {examples/control_flow.ml:2,31-36}
+        Cvar x_270
+        Cconst_int -6
+    Cop Caddi {examples/control_flow.ml:3,2-7}
+      Cop Cmuli {examples/control_flow.ml:3,2-7}
+        Cop Caddi {examples/control_flow.ml:3,2-7}
+          Cvar y_271
+          Cconst_int -1
+        Cop Casr {examples/control_flow.ml:3,2-7}
+          Cvar y_271
+          Cconst_int 1
+      Cconst_int 1
+
+Cfunction camlControl_flow__handle_272 (n_274: Val) {examples/control_flow.ml:5,11-88}
+  Ctrywith exception=exn_281
+    Csequence
+      Cifthenelse (condition, then, else)
+        Cop Ccmpi(Clt) {examples/control_flow.ml:7,7-12}
+          Cvar n_274
+          Cconst_int 1
+        Csequence
+          Cop Craise(Raise_regular) {examples/control_flow.ml:7,18-33}
+            Cop Cload(Word_val,Mutable) {examples/control_flow.ml:7,24-33}
+              Cop Cadda {examples/control_flow.ml:7,24-33}
+                Cconst_symbol camlStdlib
+                Cconst_int 56
+          Ctuple
+        Ctuple
+      Cop Caddi {examples/control_flow.ml:8,4-9}
+        Cvar n_274
+        Cconst_int 2
+    Cifthenelse (condition, then, else)
+      Cop Ccmpi(Ceq) {examples/control_flow.ml:9,7-16}
+        Cvar exn_281
+        Cop Cload(Word_val,Mutable) {examples/control_flow.ml:9,7-16}
+          Cop Cadda {examples/control_flow.ml:9,7-16}
+            Cconst_symbol camlStdlib
+            Cconst_int 56
+      Cconst_int 85
+      Cop Craise(Raise_reraise)
+        Cvar exn_281
+
+Cfunction camlControl_flow__switch_275 (x_277: Val) {examples/control_flow.ml:11,11-89}
+  Cifthenelse (condition, then, else)
+    Cop Ccmpa(Clt)
+      Cconst_int 7
+      Cvar x_277
+    Cconst_int 95
+    Cop Cload(Word_val,Mutable) {examples/control_flow.ml:13,4-5}
+      Cop Cadda {examples/control_flow.ml:13,4-5}
+        Cop Cadda {examples/control_flow.ml:13,4-5}
+          Cconst_symbol camlControl_flow__4
+          Cop Clsl {examples/control_flow.ml:13,4-5}
+            Cop Cor {examples/control_flow.ml:13,4-5}
+              Cvar x_277
+              Cconst_int 1
+            Cconst_int 2
+        Cconst_int -4
+
+Cfunction camlControl_flow__entry ()
+  Csequence
+    Clet value_join_267
+      Cconst_symbol camlControl_flow__3
+      Cop Cstore(Word_val,Root_initialization)
+        Cconst_symbol camlControl_flow
+        Cvar value_join_267
+    Csequence
+      Clet handle_272
+        Cconst_symbol camlControl_flow__2
+        Cop Cstore(Word_val,Root_initialization)
+          Cop Cadda
+            Cconst_symbol camlControl_flow
+            Cconst_int 8
+          Cvar handle_272
+      Csequence
+        Clet switch_275
+          Cconst_symbol camlControl_flow__1
+          Cop Cstore(Word_val,Root_initialization)
+            Cop Cadda
+              Cconst_symbol camlControl_flow
+              Cconst_int 16
+            Cvar switch_275
+        Cconst_int 1

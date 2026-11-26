@@ -1,0 +1,114 @@
+; OCaml 4.14.2 structured Cmm; parameter annotations are Cmm machine types
+
+Cdata
+
+Cdata
+  Cint 3063
+  Cdefine_symbol camlFactorial__2
+  Csymbol_address camlFactorial__fact_rec_267
+  Cint 72057594037927941
+
+Cdata
+  Cint 3063
+  Cdefine_symbol camlFactorial__1
+  Csymbol_address camlFactorial__fact_loop_269
+  Cint 72057594037927941
+
+Cdata
+  Cint 2816
+  Cglobal_symbol camlFactorial
+  Cdefine_symbol camlFactorial
+  Cint 1
+  Cint 1
+
+Cdata
+  Cglobal_symbol camlFactorial__gc_roots
+  Cdefine_symbol camlFactorial__gc_roots
+  Csymbol_address camlFactorial
+  Cint 0
+
+Cfunction camlFactorial__fact_rec_267 (n_268: Val) {examples/factorial.ml:1,17-65}
+  Cifthenelse (condition, then, else)
+    Cop Ccmpi(Cle) {examples/factorial.ml:2,5-11}
+      Cvar n_268
+      Cconst_int 3
+    Cconst_int 3
+    Cop Caddi {examples/factorial.ml:2,24-44}
+      Cop Cmuli {examples/factorial.ml:2,24-44}
+        Cop Caddi {examples/factorial.ml:2,24-44}
+          Cvar n_268
+          Cconst_int -1
+        Cop Casr {examples/factorial.ml:2,24-44}
+          Cop Capply(result=Val) {examples/factorial.ml:2,28-44}
+            Cconst_symbol camlFactorial__fact_rec_267
+            Cop Caddi {examples/factorial.ml:2,37-44}
+              Cvar n_268
+              Cconst_int -2
+          Cconst_int 1
+      Cconst_int 1
+
+Cfunction camlFactorial__fact_loop_269 (n_271: Val) {examples/factorial.ml:4,14-93}
+  Clet_mut acc_272 [Cmm machine type: Int]
+    Cconst_int 3
+    Csequence
+      Clet_mut i_273 [Cmm machine type: Int]
+        Cconst_int 5
+        Clet bound_280
+          Cvar n_271
+          Ccatch Nonrecursive
+            body
+              Cifthenelse (condition, then, else)
+                Cop Ccmpi(Cgt)
+                  Cvar i_273
+                  Cvar bound_280
+                Cexit 1
+                Ccatch Recursive
+                  body
+                    Cexit 2
+                  handler 2 ()
+                    Csequence
+                      Csequence
+                        Cassign acc_272
+                          Cop Caddi {examples/factorial.ml:7,11-19}
+                            Cop Cmuli {examples/factorial.ml:7,11-19}
+                              Cop Caddi {examples/factorial.ml:7,11-19}
+                                Cvar acc_272
+                                Cconst_int -1
+                              Cop Casr {examples/factorial.ml:7,11-19}
+                                Cvar i_273
+                                Cconst_int 1
+                            Cconst_int 1
+                        Clet *id_prev*_279
+                          Cvar i_273
+                          Csequence
+                            Cassign i_273
+                              Cop Caddi
+                                Cvar i_273
+                                Cconst_int 2
+                            Cifthenelse (condition, then, else)
+                              Cop Ccmpi(Ceq)
+                                Cvar *id_prev*_279
+                                Cvar bound_280
+                              Cexit 1
+                              Ctuple
+                      Cexit 2
+            handler 1 ()
+              Ctuple
+      Cvar acc_272
+
+Cfunction camlFactorial__entry ()
+  Csequence
+    Clet clos_277
+      Cconst_symbol camlFactorial__2
+      Cop Cstore(Word_val,Root_initialization)
+        Cconst_symbol camlFactorial
+        Cvar clos_277
+    Csequence
+      Clet fact_loop_269
+        Cconst_symbol camlFactorial__1
+        Cop Cstore(Word_val,Root_initialization)
+          Cop Cadda
+            Cconst_symbol camlFactorial
+            Cconst_int 8
+          Cvar fact_loop_269
+      Cconst_int 1

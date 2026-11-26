@@ -1,0 +1,165 @@
+; ordinary TAC; all type annotations below are Cmm machine types (not semantic types)
+
+function argument_order ()
+  ; Cop accounting: emitted=1 dead=0 total=1
+  ; mutable: x_4
+  B0: normal=[] exceptional=[]
+    i0: x_4 = COPY 5                                     ; Cmm machine type=Int; origin=Clet_mut initialization
+    i1: %t1 = COPY x_4                                   ; Cmm machine type=Int; origin=argument snapshot; synthetic
+    i2: x_4 = ASSIGN 9                                   ; Cmm machine type=Int; origin=Cassign
+    i3: %t2 = Csubi 20, %t1                              ; Cmm machine type=Int; origin=Cop
+    i4: RET %t2                                          ; origin=Tail result; synthetic
+
+function snapshot ()
+  ; Cop accounting: emitted=1 dead=0 total=1
+  ; mutable: x_5
+  B0: normal=[] exceptional=[]
+    i0: x_5 = COPY 5                                     ; Cmm machine type=Int; origin=Clet_mut initialization
+    i1: y_6 = COPY x_5                                   ; Cmm machine type=Int; origin=Clet snapshot; synthetic
+    i2: x_5 = ASSIGN 9                                   ; Cmm machine type=Int; origin=Cassign
+    i3: %t1 = COPY x_5                                   ; Cmm machine type=Int; origin=argument snapshot; synthetic
+    i4: %t2 = Csubi y_6, %t1                             ; Cmm machine type=Int; origin=Cop
+    i5: RET %t2                                          ; origin=Tail result; synthetic
+
+function parallel_exit ()
+  ; Cop accounting: emitted=3 dead=0 total=3
+  ; handler parameters: a_7, b_8, n_9
+  B0: normal=[B1] exceptional=[]
+    i0: a_7 = COPY 10                                    ; Cmm machine type=Int; origin=Cexit argument; synthetic
+    i1: b_8 = COPY 20                                    ; Cmm machine type=Int; origin=Cexit argument; synthetic
+    i2: n_9 = COPY 1                                     ; Cmm machine type=Int; origin=Cexit argument; synthetic
+    i3: JUMP -> B1                                       ; origin=Cexit
+  B1: normal=[B2,B3] exceptional=[] inputs=[a_7,b_8,n_9]
+    i4: %t1 = Ccmpi(Ceq) n_9, 0                          ; Cmm machine type=Int; origin=Cop
+    i5: BR %t1 -> B2,B3                                  ; origin=Cifthenelse
+  B2: normal=[] exceptional=[]
+    i6: %t2 = COPY b_8                                   ; Cmm machine type=Int; origin=argument snapshot; synthetic
+    i7: %t3 = Csubi a_7, %t2                             ; Cmm machine type=Int; origin=Cop
+    i8: RET %t3                                          ; origin=Tail result; synthetic
+  B3: normal=[B1] exceptional=[]
+    i9: %t4 = Csubi n_9, 1                               ; Cmm machine type=Int; origin=Cop
+    i10: %t5 = COPY a_7                                   ; Cmm machine type=Int; origin=argument snapshot; synthetic
+    i11: %t6 = COPY b_8                                   ; Cmm machine type=Int; origin=Cexit parallel snapshot; synthetic
+    i12: a_7 = COPY %t6                                   ; Cmm machine type=Int; origin=Cexit argument; synthetic
+    i13: b_8 = COPY %t5                                   ; Cmm machine type=Int; origin=Cexit argument; synthetic
+    i14: n_9 = COPY %t4                                   ; Cmm machine type=Int; origin=Cexit argument; synthetic
+    i15: JUMP -> B1                                       ; origin=Cexit
+
+function handler_snapshot ()
+  ; Cop accounting: emitted=2 dead=0 total=2
+  ; handler parameters: p_10, n_11
+  B0: normal=[B1] exceptional=[]
+    i0: p_10 = COPY 4                                    ; Cmm machine type=Int; origin=Cexit argument; synthetic
+    i1: n_11 = COPY 1                                    ; Cmm machine type=Int; origin=Cexit argument; synthetic
+    i2: JUMP -> B1                                       ; origin=Cexit
+  B1: normal=[B2,B3] exceptional=[] inputs=[p_10,n_11]
+    i3: old_12 = COPY p_10                               ; Cmm machine type=Int; origin=Clet snapshot; synthetic
+    i4: %t1 = Ccmpi(Ceq) n_11, 0                         ; Cmm machine type=Int; origin=Cop
+    i5: BR %t1 -> B2,B3                                  ; origin=Cifthenelse
+  B2: normal=[] exceptional=[]
+    i6: RET old_12                                       ; origin=Tail result; synthetic
+  B3: normal=[B1] exceptional=[]
+    i7: %t2 = Caddi old_12, 1                            ; Cmm machine type=Int; origin=Cop
+    i8: p_10 = COPY %t2                                  ; Cmm machine type=Int; origin=Cexit argument; synthetic
+    i9: n_11 = COPY 0                                    ; Cmm machine type=Int; origin=Cexit argument; synthetic
+    i10: JUMP -> B1                                       ; origin=Cexit
+
+function value_join (condition_13:Int)
+  ; Cop accounting: emitted=1 dead=0 total=1
+  ; join: y_14
+  B0: normal=[B1,B2] exceptional=[]
+    i0: BR condition_13 -> B1,B2                         ; origin=Cifthenelse
+  B1: normal=[B3] exceptional=[]
+    i1: y_14 = COPY 10                                   ; Cmm machine type=Int; origin=value join; synthetic
+    i2: JUMP -> B3                                       ; origin=continuing arm; synthetic
+  B2: normal=[B3] exceptional=[]
+    i3: y_14 = COPY 20                                   ; Cmm machine type=Int; origin=value join; synthetic
+    i4: JUMP -> B3                                       ; origin=continuing arm; synthetic
+  B3: normal=[] exceptional=[]
+    i5: %t1 = Caddi y_14, 3                              ; Cmm machine type=Int; origin=Cop
+    i6: RET %t1                                          ; origin=Tail result; synthetic
+
+function switch (selector_15:Int)
+  ; Cop accounting: emitted=0 dead=0 total=0
+  B0: normal=[B1,B2] exceptional=[]
+    i0: SWITCH selector_15 -> B1,B2                      ; origin=Cswitch; cases=0:B2,1:B1,2:B2
+  B1: normal=[] exceptional=[]
+    i1: RET 10                                           ; origin=Tail result; synthetic
+  B2: normal=[] exceptional=[]
+    i2: RET 20                                           ; origin=Tail result; synthetic
+
+function dead_arguments ()
+  ; Cop accounting: emitted=1 dead=3 total=4
+  B0: normal=[] exceptional=[]
+    i0: Craise(Raise_notrace) 3                          ; Cmm machine type=Void; origin=Cop
+
+function dead_condition ()
+  ; Cop accounting: emitted=1 dead=2 total=3
+  B0: normal=[] exceptional=[]
+    i0: Craise(Raise_notrace) 3                          ; Cmm machine type=Void; origin=Cop
+
+function dynamic_handler ()
+  ; Cop accounting: emitted=3 dead=0 total=3
+  ; join: y_17
+  ; handler parameters: exn_16
+  B0: normal=[B1] exceptional=[]
+    i0: JUMP -> B1                                       ; origin=Ctrywith entry; synthetic
+  B1: normal=[] exceptional=[B2]
+    i1: Craise(Raise_regular) 41                         ; Cmm machine type=Void; origin=Cop; exceptional -> B2
+  B2: normal=[B3] exceptional=[] inputs=[exn_16]
+    i2: y_17 = Caddi exn_16, 1                           ; Cmm machine type=Int; origin=Cop
+    i3: JUMP -> B3                                       ; origin=continuing arm; synthetic
+  B3: normal=[] exceptional=[]
+    i4: %t1 = Cmuli y_17, 2                              ; Cmm machine type=Int; origin=Cop
+    i5: RET %t1                                          ; origin=Tail result; synthetic
+
+function nested_handler ()
+  ; Cop accounting: emitted=3 dead=0 total=3
+  ; handler parameters: outer_19, inner_18
+  B0: normal=[B1] exceptional=[]
+    i0: JUMP -> B1                                       ; origin=Ctrywith entry; synthetic
+  B1: normal=[B3] exceptional=[]
+    i1: JUMP -> B3                                       ; origin=Ctrywith entry; synthetic
+  B2: normal=[] exceptional=[] inputs=[outer_19]
+    i4: %t1 = Caddi outer_19, 1                          ; Cmm machine type=Int; origin=Cop
+    i5: RET %t1                                          ; origin=Tail result; synthetic
+  B3: normal=[] exceptional=[B4]
+    i2: Craise(Raise_regular) 8                          ; Cmm machine type=Void; origin=Cop; exceptional -> B4
+  B4: normal=[] exceptional=[B2] inputs=[inner_18]
+    i3: Craise(Raise_reraise) inner_18                   ; Cmm machine type=Void; origin=Cop; exceptional -> B2
+
+function call_exception ()
+  ; Cop accounting: emitted=1 dead=0 total=1
+  ; handler parameters: call_exn_20
+  B0: normal=[B1] exceptional=[]
+    i0: JUMP -> B1                                       ; origin=Ctrywith entry; synthetic
+  B1: normal=[] exceptional=[B2]
+    i1: %t1 = Cextcall("test_raise",result=Int,args=[XInt],noalloc) 37 ; Cmm machine type=Int; origin=Cop; exceptional -> B2
+    i2: RET %t1                                          ; origin=Tail result; synthetic
+  B2: normal=[] exceptional=[] inputs=[call_exn_20]
+    i3: RET call_exn_20                                  ; origin=Tail result; synthetic
+
+function catch_scope ()
+  ; Cop accounting: emitted=0 dead=0 total=0
+  B0: normal=[B2] exceptional=[]
+    i0: JUMP -> B2                                       ; origin=Cexit
+  B1: normal=[] exceptional=[]
+    i3: RET 42                                           ; origin=Tail result; synthetic
+  B2: normal=[B3] exceptional=[]
+    i1: JUMP -> B3                                       ; origin=continuing arm; synthetic
+  B3: normal=[B1] exceptional=[]
+    i2: JUMP -> B1                                       ; origin=Cexit
+
+function tuple_phantom ()
+  ; Cop accounting: emitted=0 dead=0 total=0
+  B0: normal=[] exceptional=[]
+    i0: tuple_21 = TUPLE 1, 2.5                          ; Cmm machine type=Int,Float; origin=Ctuple
+    i1: RET tuple_21                                     ; origin=Tail result; synthetic
+
+function void_assignment ()
+  ; Cop accounting: emitted=0 dead=0 total=0
+  ; mutable: mutable_23
+  B0: normal=[] exceptional=[]
+    i0: mutable_23 = COPY 0                              ; Cmm machine type=Int; origin=Clet_mut initialization
+    i1: mutable_23 = ASSIGN 1                            ; Cmm machine type=Int; origin=Cassign
+    i2: RET void                                         ; origin=Tail result; synthetic

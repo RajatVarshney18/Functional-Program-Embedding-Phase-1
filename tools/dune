@@ -1,0 +1,8 @@
+(executable
+ (name pretty_typedtree)
+ (modules pretty_typedtree)
+ (libraries compiler-libs.common))
+
+(executable
+ (name pretty_cmm)
+ (modules pretty_cmm))

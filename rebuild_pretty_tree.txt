@@ -1,0 +1,15 @@
+# After editing or adding examples/*.ml, run from the project root.
+bash ./rebuild_pretty_tree.sh
+
+# Each example produces outputs/pretty/typedtree_pretty_<original-name>.txt.
+
+# Its matching raw dump is outputs/raw/typedtree_<original-name>.txt.
+
+# Compare outputs/lambda/raw/lambda_<original-name>.txt
+#    with outputs/lambda/simplified/lambda_<original-name>.txt.
+
+diff -u outputs/lambda/{raw,simplified}/lambda_example2.txt
+
+# Trace the native compiler's simplified Lambda to Cmm by comparing
+# outputs/lambda/native/lambda_<original-name>.txt and outputs/cmm/cmm_<original-name>.txt.
+# Readable Cmm functions: outputs/cmm/pretty/cmm_pretty_<original-name>.txt

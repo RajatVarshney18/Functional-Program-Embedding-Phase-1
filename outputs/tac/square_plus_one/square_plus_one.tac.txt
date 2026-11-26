@@ -1,0 +1,19 @@
+; Cmm TAC | OCaml 4.14.2 | LLVM-like layout, ordinary TAC (not SSA)
+; Types: Val, Int, Addr, Float, Void. Operation type = result machine type.
+; Instruction IDs refer to the companion .tac-details.txt provenance listing.
+
+define @camlSquare_plus_one__square_plus_one_267(Val %x_269) {
+bb0:
+  %y_270 = add Int %x_269, 2                           ; i0
+  %t1 = ashr Int %y_270, 1                             ; i1
+  %t2 = add Int %y_270, -1                             ; i2
+  %t3 = mul Int %t2, %t1                               ; i3
+  %t4 = add Int %t3, 1                                 ; i4
+  ret Int %t4                                          ; i5 synthetic
+}
+
+define @camlSquare_plus_one__entry() {
+bb0:
+  store Void @camlSquare_plus_one, @camlSquare_plus_one__1 [chunk=Word_val, Root_initialization] ; i0
+  ret Int 1                                            ; i1 synthetic
+}

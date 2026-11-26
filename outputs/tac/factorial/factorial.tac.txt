@@ -1,0 +1,71 @@
+; Cmm TAC | OCaml 4.14.2 | LLVM-like layout, ordinary TAC (not SSA)
+; Types: Val, Int, Addr, Float, Void. Operation type = result machine type.
+; Instruction IDs refer to the companion .tac-details.txt provenance listing.
+
+define @camlFactorial__fact_rec_267(Val %n_268) {
+bb0:
+  %t1 = icmp sle Int %n_268, 3                         ; i0
+  br Int %t1, label %bb1, label %bb2                   ; i1
+
+bb1: ; preds: %bb0
+  ret Int 3                                            ; i2 synthetic
+
+bb2: ; preds: %bb0
+  %t2 = add Int %n_268, -2                             ; i3
+  %t3 = call Val @camlFactorial__fact_rec_267(%t2)     ; i4
+  %t4 = ashr Int %t3, 1                                ; i5
+  %t5 = add Int %n_268, -1                             ; i6
+  %t6 = mul Int %t5, %t4                               ; i7
+  %t7 = add Int %t6, 1                                 ; i8
+  ret Int %t7                                          ; i9 synthetic
+}
+
+define @camlFactorial__fact_loop_269(Val %n_271) {
+  ; mutable: Int %acc_272, Int %i_273
+bb0:
+  %acc_272 = copy Int 3                                ; i0
+  %i_273 = copy Int 5                                  ; i1
+  %t1 = icmp sgt Int %i_273, %n_271                    ; i2
+  br Int %t1, label %bb2, label %bb3                   ; i3
+
+bb1: ; preds: %bb2, %bb5
+  br label %bb8                                        ; i19 synthetic
+
+bb2: ; preds: %bb0
+  br label %bb1                                        ; i4
+
+bb3: ; preds: %bb0
+  br label %bb4                                        ; i5
+
+bb4: ; preds: %bb3, %bb7
+  %t2 = ashr Int %i_273, 1                             ; i6
+  %t3 = add Int %acc_272, -1                           ; i7
+  %t4 = mul Int %t3, %t2                               ; i8
+  %t5 = add Int %t4, 1                                 ; i9
+  %acc_272 = assign Int %t5                            ; i10
+  %"*id_prev*_279" = copy Int %i_273                   ; i11 synthetic
+  %t6 = add Int %i_273, 2                              ; i12
+  %i_273 = assign Int %t6                              ; i13
+  %t7 = icmp eq Int %"*id_prev*_279", %n_271           ; i14
+  br Int %t7, label %bb5, label %bb6                   ; i15
+
+bb5: ; preds: %bb4
+  br label %bb1                                        ; i16
+
+bb6: ; preds: %bb4
+  br label %bb7                                        ; i17 synthetic
+
+bb7: ; preds: %bb6
+  br label %bb4                                        ; i18
+
+bb8: ; preds: %bb1
+  ret Int %acc_272                                     ; i20 synthetic
+}
+
+define @camlFactorial__entry() {
+bb0:
+  store Void @camlFactorial, @camlFactorial__2 [chunk=Word_val, Root_initialization] ; i0
+  %t1 = add_addr Addr @camlFactorial, 8                ; i1
+  store Void %t1, @camlFactorial__1 [chunk=Word_val, Root_initialization] ; i2
+  ret Int 1                                            ; i3 synthetic
+}

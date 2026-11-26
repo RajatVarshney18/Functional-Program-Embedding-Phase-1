@@ -1,0 +1,8 @@
+(seq
+  (letrec
+    (factorial/269
+       (function n/270[int] : int
+         (if (!= n/270 0) (* n/270 (apply factorial/269 (- n/270 1))) 1)))
+    (setfield_ptr(root-init) 0 (global Example__Example2!) factorial/269))
+  0)
+

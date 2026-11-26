@@ -1,0 +1,8 @@
+function camlExample__square_plus_one_269(x/271: val)
+  let y/272 = x/271 + 2 in
+    (y/272 + -1) * (y/272 >>s 1) + 1
+
+function camlExample__entry()
+  let square_plus_one/269 = "camlExample__1" in
+    (store val(root-init) "camlExample" square_plus_one/269)
+  1

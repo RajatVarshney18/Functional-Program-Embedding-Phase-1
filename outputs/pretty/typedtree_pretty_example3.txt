@@ -1,0 +1,27 @@
+Tstr_value rec
+  binding
+    Tpat_var (bind fibonacci/269) : int -> int
+    Texp_function : int -> int
+      case
+        Tpat_alias (bind n/270) : int [annotation: int]
+          Tpat_any (wildcard) : int
+        Texp_ifthenelse : int [annotation: int]
+          Texp_apply : bool
+            Texp_ident (use Stdlib!.<=) : int -> int -> bool
+            Texp_ident (use n/270) : int
+            Texp_constant 1 : int
+          Texp_ident (use n/270) : int
+          Texp_apply : int
+            Texp_ident (use Stdlib!.+) : int -> int -> int
+            Texp_apply : int
+              Texp_ident (use fibonacci/269) : int -> int
+              Texp_apply : int
+                Texp_ident (use Stdlib!.-) : int -> int -> int
+                Texp_ident (use n/270) : int
+                Texp_constant 1 : int
+            Texp_apply : int
+              Texp_ident (use fibonacci/269) : int -> int
+              Texp_apply : int
+                Texp_ident (use Stdlib!.-) : int -> int -> int
+                Texp_ident (use n/270) : int
+                Texp_constant 2 : int

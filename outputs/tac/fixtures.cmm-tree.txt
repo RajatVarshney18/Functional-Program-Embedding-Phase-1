@@ -1,0 +1,162 @@
+; OCaml 4.14.2 structured Cmm; parameter annotations are Cmm machine types
+
+Cfunction argument_order ()
+  Clet_mut x_4 [Cmm machine type: Int]
+    Cconst_int 5
+    Cop Csubi
+      Csequence
+        Cassign x_4
+          Cconst_int 9
+        Cconst_int 20
+      Cvar x_4
+
+Cfunction snapshot ()
+  Clet_mut x_5 [Cmm machine type: Int]
+    Cconst_int 5
+    Clet y_6
+      Cvar x_5
+      Csequence
+        Cassign x_5
+          Cconst_int 9
+        Cop Csubi
+          Cvar y_6
+          Cvar x_5
+
+Cfunction parallel_exit ()
+  Ccatch Recursive
+    body
+      Cexit 17
+        Cconst_int 10
+        Cconst_int 20
+        Cconst_int 1
+    handler 17 (a_7: Int, b_8: Int, n_9: Int)
+      Cifthenelse (condition, then, else)
+        Cop Ccmpi(Ceq)
+          Cvar n_9
+          Cconst_int 0
+        Cop Csubi
+          Cvar a_7
+          Cvar b_8
+        Cexit 17
+          Cvar b_8
+          Cvar a_7
+          Cop Csubi
+            Cvar n_9
+            Cconst_int 1
+
+Cfunction handler_snapshot ()
+  Ccatch Recursive
+    body
+      Cexit 18
+        Cconst_int 4
+        Cconst_int 1
+    handler 18 (p_10: Int, n_11: Int)
+      Clet old_12
+        Cvar p_10
+        Cifthenelse (condition, then, else)
+          Cop Ccmpi(Ceq)
+            Cvar n_11
+            Cconst_int 0
+          Cvar old_12
+          Cexit 18
+            Cop Caddi
+              Cvar old_12
+              Cconst_int 1
+            Cconst_int 0
+
+Cfunction value_join (condition_13: Int)
+  Clet y_14
+    Cifthenelse (condition, then, else)
+      Cvar condition_13
+      Cconst_int 10
+      Cconst_int 20
+    Cop Caddi
+      Cvar y_14
+      Cconst_int 3
+
+Cfunction switch (selector_15: Int)
+  Cswitch index=[1,0,1]
+    Cvar selector_15
+    case 0
+      Cconst_int 10
+    case 1
+      Cconst_int 20
+
+Cfunction dead_arguments ()
+  Csequence
+    Cop Caddi
+      Cop Cmuli
+        Cconst_int 2
+        Cconst_int 3
+      Cop Craise(Raise_notrace)
+        Cconst_int 3
+    Cop Csubi
+      Cconst_int 4
+      Cconst_int 5
+
+Cfunction dead_condition ()
+  Cifthenelse (condition, then, else)
+    Cop Craise(Raise_notrace)
+      Cconst_int 3
+    Cop Caddi
+      Cconst_int 1
+      Cconst_int 2
+    Cop Csubi
+      Cconst_int 4
+      Cconst_int 5
+
+Cfunction dynamic_handler ()
+  Clet y_17
+    Ctrywith exception=exn_16
+      Cop Craise(Raise_regular)
+        Cconst_int 41
+      Cop Caddi
+        Cvar exn_16
+        Cconst_int 1
+    Cop Cmuli
+      Cvar y_17
+      Cconst_int 2
+
+Cfunction nested_handler ()
+  Ctrywith exception=outer_19
+    Ctrywith exception=inner_18
+      Cop Craise(Raise_regular)
+        Cconst_int 8
+      Cop Craise(Raise_reraise)
+        Cvar inner_18
+    Cop Caddi
+      Cvar outer_19
+      Cconst_int 1
+
+Cfunction call_exception ()
+  Ctrywith exception=call_exn_20
+    Cop Cextcall("test_raise",result=Int,args=[XInt],noalloc)
+      Cconst_int 37
+    Cvar call_exn_20
+
+Cfunction catch_scope ()
+  Ccatch Nonrecursive
+    body
+      Csequence
+        Ccatch Nonrecursive
+          body
+            Cexit 7
+          handler 7 ()
+            Cconst_int 1
+        Cexit 7
+    handler 7 ()
+      Cconst_int 42
+
+Cfunction tuple_phantom ()
+  Cphantom_let ghost_22 = Cphantom_const_symbol unused
+    Clet tuple_21
+      Ctuple
+        Cconst_int 1
+        Cconst_float 2.5
+      Cvar tuple_21
+
+Cfunction void_assignment ()
+  Clet_mut mutable_23 [Cmm machine type: Int]
+    Cconst_int 0
+    Cassign mutable_23
+      Cconst_int 1

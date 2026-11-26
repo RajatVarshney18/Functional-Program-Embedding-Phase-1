@@ -1,0 +1,17 @@
+; ordinary TAC; all type annotations below are Cmm machine types (not semantic types)
+
+function camlSquare_plus_one__square_plus_one_267 (x_269:Val)
+  ; Cop accounting: emitted=5 dead=0 total=5
+  B0: normal=[] exceptional=[]
+    i0: y_270 = Caddi x_269, 2                           ; Cmm machine type=Int; origin=Cop {examples/square_plus_one.ml:2,10-15}
+    i1: %t1 = Casr y_270, 1                              ; Cmm machine type=Int; origin=Cop {examples/square_plus_one.ml:3,2-7}
+    i2: %t2 = Caddi y_270, -1                            ; Cmm machine type=Int; origin=Cop {examples/square_plus_one.ml:3,2-7}
+    i3: %t3 = Cmuli %t2, %t1                             ; Cmm machine type=Int; origin=Cop {examples/square_plus_one.ml:3,2-7}
+    i4: %t4 = Caddi %t3, 1                               ; Cmm machine type=Int; origin=Cop {examples/square_plus_one.ml:3,2-7}
+    i5: RET %t4                                          ; origin=Tail result; synthetic
+
+function camlSquare_plus_one__entry ()
+  ; Cop accounting: emitted=1 dead=0 total=1
+  B0: normal=[] exceptional=[]
+    i0: Cstore(Word_val,Root_initialization) &camlSquare_plus_one, &camlSquare_plus_one__1 ; Cmm machine type=Void; origin=Cop
+    i1: RET 1                                            ; origin=Tail result; synthetic

@@ -1,0 +1,38 @@
+Built Cmm extractor with private OCaml 4.14.2 (5985f2f6a8ab4e3bda7eb40832c227ef)
+Verified 2 functions; 6 Cop emitted + 0 dead
+Cmm tree and TAC: /mnt/c/Users/Rajat/OneDrive/Documents/ChatGPT/Functional Program Embedding Phase-1/outputs/tac/square_plus_one
+Verified 2 functions; 6 Cop emitted + 0 dead
+Verified 2 functions; 6 Cop emitted + 0 dead
+Cmm tree and TAC: /mnt/c/Users/Rajat/OneDrive/Documents/ChatGPT/Functional Program Embedding Phase-1/outputs/tac/square_plus_one
+Verified 3 functions; 17 Cop emitted + 0 dead
+Cmm tree and TAC: /mnt/c/Users/Rajat/OneDrive/Documents/ChatGPT/Functional Program Embedding Phase-1/outputs/tac/factorial
+Verified 3 functions; 17 Cop emitted + 0 dead
+Verified 3 functions; 17 Cop emitted + 0 dead
+Cmm tree and TAC: /mnt/c/Users/Rajat/OneDrive/Documents/ChatGPT/Functional Program Embedding Phase-1/outputs/tac/factorial
+Verified 4 functions; 27 Cop emitted + 0 dead
+Cmm tree and TAC: /mnt/c/Users/Rajat/OneDrive/Documents/ChatGPT/Functional Program Embedding Phase-1/outputs/tac/control_flow
+Verified 4 functions; 27 Cop emitted + 0 dead
+Verified 4 functions; 27 Cop emitted + 0 dead
+Cmm tree and TAC: /mnt/c/Users/Rajat/OneDrive/Documents/ChatGPT/Functional Program Embedding Phase-1/outputs/tac/control_flow
+PASS deterministic re-extraction and independent recompilation (3 units)
+PASS right-to-left effects, operand positions, mutable argument snapshot
+PASS immutable binding retains old mutable value
+PASS parallel static exit parameters and recursive backedge
+PASS handler parameter snapshot is not a changing alias
+PASS continuing value conditional writes a join
+PASS switch preserves repeated and reordered index entries
+PASS dead operations in sequence, arguments and enclosing Cop
+PASS dynamic raise and handler value join
+PASS nested handlers route reraises to outer handler
+PASS calls have both normal continuation and exceptional flow
+PASS static catch scopes are restored across reused labels
+PASS tuples, multi-component machine types, phantom binding, void assignment
+PASS all 4.14.2 operation constructors and payload printers
+PASS compiled square: all inputs -20..20 and exact operation order
+PASS compiled recursive and iterative factorial: 0..10
+PASS compiled value join: both arms across -10..10
+PASS 16 test groups
+PASS captured structured phrases match stock Printcmm (3 units; post-capture reference_symbols excluded)
+PASS dump format/version/build/kind rejected before Marshal decoding
+PASS native execution of patched compiler output
+PASS all Cmm/TAC checks

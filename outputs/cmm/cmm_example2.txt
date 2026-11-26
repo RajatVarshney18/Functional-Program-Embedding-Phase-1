@@ -1,0 +1,31 @@
+cmm:
+(data)
+(data
+ int 3063
+ "camlExample__Example2__1":
+ addr "camlExample__Example2__factorial_269"
+ int 72057594037927941)
+(data int 1792 global "camlExample__Example2" "camlExample__Example2": int 1)
+(data
+ global "camlExample__Example2__gc_roots"
+ "camlExample__Example2__gc_roots":
+ addr "camlExample__Example2"
+ int 0)
+(function{examples/example2.ml:1,18-79} camlExample__Example2__factorial_269
+     (n/270: val)
+ (if (!= n/270 1)
+   (+
+     (* (+ n/270 -1)
+       (>>s
+         (app{examples/example2.ml:4,13-30}
+           "camlExample__Example2__factorial_269" (+ n/270 -2) val)
+         1))
+     1)
+   3))
+
+(function camlExample__Example2__entry ()
+ (let clos/273 "camlExample__Example2__1"
+   (store val(root-init) "camlExample__Example2" clos/273))
+ 1)
+
+(data)

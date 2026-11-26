@@ -1,0 +1,11 @@
+function camlExample__Example2__factorial_269(n/270: val)
+  if n/270 != 1 then
+    (n/270 + -1)
+      * (call[val] "camlExample__Example2__factorial_269"(n/270 + -2) >>s 1) + 1
+  else
+    3
+
+function camlExample__Example2__entry()
+  let clos/273 = "camlExample__Example2__1" in
+    (store val(root-init) "camlExample__Example2" clos/273)
+  1

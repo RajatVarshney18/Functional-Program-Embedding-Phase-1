@@ -1,0 +1,195 @@
+; Cmm TAC | OCaml 4.14.2 | LLVM-like layout, ordinary TAC (not SSA)
+; Types: Val, Int, Addr, Float, Void. Operation type = result machine type.
+; Instruction IDs refer to the companion .tac-details.txt provenance listing.
+
+define @argument_order() {
+  ; mutable: Int %x_4
+bb0:
+  %x_4 = copy Int 5                                    ; i0
+  %t1 = copy Int %x_4                                  ; i1 synthetic
+  %x_4 = assign Int 9                                  ; i2
+  %t2 = sub Int 20, %t1                                ; i3
+  ret Int %t2                                          ; i4 synthetic
+}
+
+define @snapshot() {
+  ; mutable: Int %x_5
+bb0:
+  %x_5 = copy Int 5                                    ; i0
+  %y_6 = copy Int %x_5                                 ; i1 synthetic
+  %x_5 = assign Int 9                                  ; i2
+  %t1 = copy Int %x_5                                  ; i3 synthetic
+  %t2 = sub Int %y_6, %t1                              ; i4
+  ret Int %t2                                          ; i5 synthetic
+}
+
+define @parallel_exit() {
+bb0:
+  %a_7 = copy Int 10                                   ; i0 synthetic
+  %b_8 = copy Int 20                                   ; i1 synthetic
+  %n_9 = copy Int 1                                    ; i2 synthetic
+  br label %bb1                                        ; i3
+
+bb1: ; preds: %bb0, %bb3
+  ; handler inputs: Int %a_7, Int %b_8, Int %n_9
+  %t1 = icmp eq Int %n_9, 0                            ; i4
+  br Int %t1, label %bb2, label %bb3                   ; i5
+
+bb2: ; preds: %bb1
+  %t2 = copy Int %b_8                                  ; i6 synthetic
+  %t3 = sub Int %a_7, %t2                              ; i7
+  ret Int %t3                                          ; i8 synthetic
+
+bb3: ; preds: %bb1
+  %t4 = sub Int %n_9, 1                                ; i9
+  %t5 = copy Int %a_7                                  ; i10 synthetic
+  %t6 = copy Int %b_8                                  ; i11 synthetic
+  %a_7 = copy Int %t6                                  ; i12 synthetic
+  %b_8 = copy Int %t5                                  ; i13 synthetic
+  %n_9 = copy Int %t4                                  ; i14 synthetic
+  br label %bb1                                        ; i15
+}
+
+define @handler_snapshot() {
+bb0:
+  %p_10 = copy Int 4                                   ; i0 synthetic
+  %n_11 = copy Int 1                                   ; i1 synthetic
+  br label %bb1                                        ; i2
+
+bb1: ; preds: %bb0, %bb3
+  ; handler inputs: Int %p_10, Int %n_11
+  %old_12 = copy Int %p_10                             ; i3 synthetic
+  %t1 = icmp eq Int %n_11, 0                           ; i4
+  br Int %t1, label %bb2, label %bb3                   ; i5
+
+bb2: ; preds: %bb1
+  ret Int %old_12                                      ; i6 synthetic
+
+bb3: ; preds: %bb1
+  %t2 = add Int %old_12, 1                             ; i7
+  %p_10 = copy Int %t2                                 ; i8 synthetic
+  %n_11 = copy Int 0                                   ; i9 synthetic
+  br label %bb1                                        ; i10
+}
+
+define @value_join(Int %condition_13) {
+  ; join: Int %y_14
+bb0:
+  br Int %condition_13, label %bb1, label %bb2         ; i0
+
+bb1: ; preds: %bb0
+  %y_14 = copy Int 10                                  ; i1 synthetic
+  br label %bb3                                        ; i2 synthetic
+
+bb2: ; preds: %bb0
+  %y_14 = copy Int 20                                  ; i3 synthetic
+  br label %bb3                                        ; i4 synthetic
+
+bb3: ; preds: %bb1, %bb2
+  %t1 = add Int %y_14, 3                               ; i5
+  ret Int %t1                                          ; i6 synthetic
+}
+
+define @switch(Int %selector_15) {
+bb0:
+  switch Int %selector_15 [                            ; i0
+    0: label %bb2
+    1: label %bb1
+    2: label %bb2
+  ]
+
+bb1: ; preds: %bb0
+  ret Int 10                                           ; i1 synthetic
+
+bb2: ; preds: %bb0
+  ret Int 20                                           ; i2 synthetic
+}
+
+define @dead_arguments() {
+bb0:
+  raise Void 3 [Raise_notrace]                         ; i0
+}
+
+define @dead_condition() {
+bb0:
+  raise Void 3 [Raise_notrace]                         ; i0
+}
+
+define @dynamic_handler() {
+  ; join: Int %y_17
+bb0:
+  br label %bb1                                        ; i0 synthetic
+
+bb1: ; preds: %bb0
+  raise Void 41 [Raise_regular] unwind label %bb2      ; i1
+
+bb2: ; exceptional preds: %bb1
+  ; handler inputs: Val %exn_16
+  %y_17 = add Int %exn_16, 1                           ; i2
+  br label %bb3                                        ; i3 synthetic
+
+bb3: ; preds: %bb2
+  %t1 = mul Int %y_17, 2                               ; i4
+  ret Int %t1                                          ; i5 synthetic
+}
+
+define @nested_handler() {
+bb0:
+  br label %bb1                                        ; i0 synthetic
+
+bb1: ; preds: %bb0
+  br label %bb3                                        ; i1 synthetic
+
+bb2: ; exceptional preds: %bb4
+  ; handler inputs: Val %outer_19
+  %t1 = add Int %outer_19, 1                           ; i4
+  ret Int %t1                                          ; i5 synthetic
+
+bb3: ; preds: %bb1
+  raise Void 8 [Raise_regular] unwind label %bb4       ; i2
+
+bb4: ; exceptional preds: %bb3
+  ; handler inputs: Val %inner_18
+  raise Void %inner_18 [Raise_reraise] unwind label %bb2 ; i3
+}
+
+define @call_exception() {
+bb0:
+  br label %bb1                                        ; i0 synthetic
+
+bb1: ; preds: %bb0
+  %t1 = extcall Int @test_raise(37) [abi_args=(XInt), noalloc] unwind label %bb2 ; i1
+  ret Int %t1                                          ; i2 synthetic
+
+bb2: ; exceptional preds: %bb1
+  ; handler inputs: Val %call_exn_20
+  ret Val %call_exn_20                                 ; i3 synthetic
+}
+
+define @catch_scope() {
+bb0:
+  br label %bb2                                        ; i0
+
+bb1: ; preds: %bb3
+  ret Int 42                                           ; i3 synthetic
+
+bb2: ; preds: %bb0
+  br label %bb3                                        ; i1 synthetic
+
+bb3: ; preds: %bb2
+  br label %bb1                                        ; i2
+}
+
+define @tuple_phantom() {
+bb0:
+  %tuple_21 = tuple {Int,Float} 1, 2.5                 ; i0
+  ret {Int,Float} %tuple_21                            ; i1 synthetic
+}
+
+define @void_assignment() {
+  ; mutable: Int %mutable_23
+bb0:
+  %mutable_23 = copy Int 0                             ; i0
+  %mutable_23 = assign Int 1                           ; i1
+  ret Void                                             ; i2 synthetic
+}

@@ -1,0 +1,102 @@
+[
+  structure_item (examples/example3.ml[1,0+0]..examples/example3.ml[3,55+44])
+    Tstr_value Rec
+    [
+      <def>
+        pattern (examples/example3.ml[1,0+8]..examples/example3.ml[1,0+17])
+          Tpat_var "fibonacci/269"
+        expression (examples/example3.ml[1,0+18]..examples/example3.ml[3,55+44]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (examples/example3.ml[1,0+19]..examples/example3.ml[1,0+20])
+                extra
+                  Tpat_extra_constraint
+                  core_type (examples/example3.ml[1,0+23]..examples/example3.ml[1,0+26])
+                    Ttyp_constr "int/1!"
+                    []
+                Tpat_alias "n/270"
+                pattern (examples/example3.ml[1,0+19]..examples/example3.ml[1,0+20])
+                  Tpat_any
+              expression (examples/example3.ml[2,36+2]..examples/example3.ml[3,55+44])
+                extra
+                  Texp_constraint
+                  core_type (examples/example3.ml[1,0+30]..examples/example3.ml[1,0+33])
+                    Ttyp_constr "int/1!"
+                    []
+                Texp_ifthenelse
+                expression (examples/example3.ml[2,36+5]..examples/example3.ml[2,36+11])
+                  Texp_apply
+                  expression (examples/example3.ml[2,36+7]..examples/example3.ml[2,36+9])
+                    Texp_ident "Stdlib!.<="
+                  [
+                    <arg>
+                      Nolabel
+                      expression (examples/example3.ml[2,36+5]..examples/example3.ml[2,36+6])
+                        Texp_ident "n/270"
+                    <arg>
+                      Nolabel
+                      expression (examples/example3.ml[2,36+10]..examples/example3.ml[2,36+11])
+                        Texp_constant Const_int 1
+                  ]
+                expression (examples/example3.ml[2,36+17]..examples/example3.ml[2,36+18])
+                  Texp_ident "n/270"
+                Some
+                  expression (examples/example3.ml[3,55+7]..examples/example3.ml[3,55+44])
+                    Texp_apply
+                    expression (examples/example3.ml[3,55+25]..examples/example3.ml[3,55+26])
+                      Texp_ident "Stdlib!.+"
+                    [
+                      <arg>
+                        Nolabel
+                        expression (examples/example3.ml[3,55+7]..examples/example3.ml[3,55+24])
+                          Texp_apply
+                          expression (examples/example3.ml[3,55+7]..examples/example3.ml[3,55+16])
+                            Texp_ident "fibonacci/269"
+                          [
+                            <arg>
+                              Nolabel
+                              expression (examples/example3.ml[3,55+17]..examples/example3.ml[3,55+24])
+                                Texp_apply
+                                expression (examples/example3.ml[3,55+20]..examples/example3.ml[3,55+21])
+                                  Texp_ident "Stdlib!.-"
+                                [
+                                  <arg>
+                                    Nolabel
+                                    expression (examples/example3.ml[3,55+18]..examples/example3.ml[3,55+19])
+                                      Texp_ident "n/270"
+                                  <arg>
+                                    Nolabel
+                                    expression (examples/example3.ml[3,55+22]..examples/example3.ml[3,55+23])
+                                      Texp_constant Const_int 1
+                                ]
+                          ]
+                      <arg>
+                        Nolabel
+                        expression (examples/example3.ml[3,55+27]..examples/example3.ml[3,55+44])
+                          Texp_apply
+                          expression (examples/example3.ml[3,55+27]..examples/example3.ml[3,55+36])
+                            Texp_ident "fibonacci/269"
+                          [
+                            <arg>
+                              Nolabel
+                              expression (examples/example3.ml[3,55+37]..examples/example3.ml[3,55+44])
+                                Texp_apply
+                                expression (examples/example3.ml[3,55+40]..examples/example3.ml[3,55+41])
+                                  Texp_ident "Stdlib!.-"
+                                [
+                                  <arg>
+                                    Nolabel
+                                    expression (examples/example3.ml[3,55+38]..examples/example3.ml[3,55+39])
+                                      Texp_ident "n/270"
+                                  <arg>
+                                    Nolabel
+                                    expression (examples/example3.ml[3,55+42]..examples/example3.ml[3,55+43])
+                                      Texp_constant Const_int 2
+                                ]
+                          ]
+                    ]
+          ]
+    ]
+]

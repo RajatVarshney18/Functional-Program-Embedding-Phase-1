@@ -1,0 +1,30 @@
+cmm:
+(data)
+(data
+ int 3063
+ "camlExample__Example3__1":
+ addr "camlExample__Example3__fibonacci_269"
+ int 72057594037927941)
+(data int 1792 global "camlExample__Example3" "camlExample__Example3": int 1)
+(data
+ global "camlExample__Example3__gc_roots"
+ "camlExample__Example3__gc_roots":
+ addr "camlExample__Example3"
+ int 0)
+(function{examples/example3.ml:1,18-99} camlExample__Example3__fibonacci_269
+     (n/270: val)
+ (if (<= n/270 3) n/270
+   (+
+     (+
+       (app{examples/example3.ml:3,7-24}
+         "camlExample__Example3__fibonacci_269" (+ n/270 -2) val)
+       (app{examples/example3.ml:3,27-44}
+         "camlExample__Example3__fibonacci_269" (+ n/270 -4) val))
+     -1)))
+
+(function camlExample__Example3__entry ()
+ (let clos/273 "camlExample__Example3__1"
+   (store val(root-init) "camlExample__Example3" clos/273))
+ 1)
+
+(data)

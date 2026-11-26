@@ -1,0 +1,23 @@
+cmm:
+(data)
+(data
+ int 3063
+ "camlExample__1":
+ addr "camlExample__square_plus_one_269"
+ int 72057594037927941)
+(data int 1792 global "camlExample" "camlExample": int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{examples/example.ml:1,20-50} camlExample__square_plus_one_269
+     (x/271: val)
+ (let y/272 (+ x/271 2) (+ (* (+ y/272 -1) (>>s y/272 1)) 1)))
+
+(function camlExample__entry ()
+ (let square_plus_one/269 "camlExample__1"
+   (store val(root-init) "camlExample" square_plus_one/269))
+ 1)
+
+(data)

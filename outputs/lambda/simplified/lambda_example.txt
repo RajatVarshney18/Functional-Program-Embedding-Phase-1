@@ -1,0 +1,6 @@
+(setglobal Example!
+  (let
+    (square_plus_one/269 =
+       (function x/271[int] : int
+         (let (y/272 =[int] (+ x/271 1)) (* y/272 y/272))))
+    (makeblock 0 square_plus_one/269)))

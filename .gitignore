@@ -1,0 +1,7 @@
+/_build/
+/outputs/compiled/*.cmi
+/outputs/compiled/*.cmo
+/outputs/compiled/*.cmt
+/outputs/tac/**/*.cmm.bin
+/outputs/tac/**/compiled/
+/outputs/tac/**/stock/

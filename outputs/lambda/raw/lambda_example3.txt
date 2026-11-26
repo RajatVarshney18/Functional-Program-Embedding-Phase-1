@@ -1,0 +1,8 @@
+(setglobal Example__Example3!
+  (letrec
+    (fibonacci/269
+       (function n/270[int] : int
+         (if (<= n/270 1) n/270
+           (+ (apply fibonacci/269 (- n/270 1))
+             (apply fibonacci/269 (- n/270 2))))))
+    (makeblock 0 fibonacci/269)))

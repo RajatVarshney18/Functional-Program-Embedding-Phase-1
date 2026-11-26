@@ -1,0 +1,72 @@
+; ordinary TAC; all type annotations below are Cmm machine types (not semantic types)
+
+function camlControl_flow__value_join_267 (b_269:Val, x_270:Val)
+  ; Cop accounting: emitted=7 dead=0 total=7
+  ; join: y_271
+  B0: normal=[B1,B2] exceptional=[]
+    i0: %t1 = Ccmpi(Cne) b_269, 1                        ; Cmm machine type=Int; origin=Cop
+    i1: BR %t1 -> B1,B2                                  ; origin=Cifthenelse
+  B1: normal=[B3] exceptional=[]
+    i2: y_271 = Caddi x_270, 4                           ; Cmm machine type=Int; origin=Cop {examples/control_flow.ml:2,20-25}
+    i3: JUMP -> B3                                       ; origin=continuing arm; synthetic
+  B2: normal=[B3] exceptional=[]
+    i4: y_271 = Caddi x_270, -6                          ; Cmm machine type=Int; origin=Cop {examples/control_flow.ml:2,31-36}
+    i5: JUMP -> B3                                       ; origin=continuing arm; synthetic
+  B3: normal=[] exceptional=[]
+    i6: %t2 = Casr y_271, 1                              ; Cmm machine type=Int; origin=Cop {examples/control_flow.ml:3,2-7}
+    i7: %t3 = Caddi y_271, -1                            ; Cmm machine type=Int; origin=Cop {examples/control_flow.ml:3,2-7}
+    i8: %t4 = Cmuli %t3, %t2                             ; Cmm machine type=Int; origin=Cop {examples/control_flow.ml:3,2-7}
+    i9: %t5 = Caddi %t4, 1                               ; Cmm machine type=Int; origin=Cop {examples/control_flow.ml:3,2-7}
+    i10: RET %t5                                          ; origin=Tail result; synthetic
+
+function camlControl_flow__handle_272 (n_274:Val)
+  ; Cop accounting: emitted=9 dead=0 total=9
+  ; handler parameters: exn_281
+  B0: normal=[B1] exceptional=[]
+    i0: JUMP -> B1                                       ; origin=Ctrywith entry; synthetic
+  B1: normal=[B3,B4] exceptional=[]
+    i1: %t1 = Ccmpi(Clt) n_274, 1                        ; Cmm machine type=Int; origin=Cop {examples/control_flow.ml:7,7-12}
+    i2: BR %t1 -> B3,B4                                  ; origin=Cifthenelse
+  B2: normal=[B6,B7] exceptional=[] inputs=[exn_281]
+    i9: %t5 = Cadda &camlStdlib, 56                      ; Cmm machine type=Addr; origin=Cop {examples/control_flow.ml:9,7-16}
+    i10: %t6 = Cload(Word_val,Mutable) %t5                ; Cmm machine type=Val; origin=Cop {examples/control_flow.ml:9,7-16}
+    i11: %t7 = Ccmpi(Ceq) exn_281, %t6                    ; Cmm machine type=Int; origin=Cop {examples/control_flow.ml:9,7-16}
+    i12: BR %t7 -> B6,B7                                  ; origin=Cifthenelse
+  B3: normal=[] exceptional=[B2]
+    i3: %t2 = Cadda &camlStdlib, 56                      ; Cmm machine type=Addr; origin=Cop {examples/control_flow.ml:7,24-33}
+    i4: %t3 = Cload(Word_val,Mutable) %t2                ; Cmm machine type=Val; origin=Cop {examples/control_flow.ml:7,24-33}
+    i5: Craise(Raise_regular) %t3                        ; Cmm machine type=Void; origin=Cop {examples/control_flow.ml:7,18-33}; exceptional -> B2
+  B4: normal=[B5] exceptional=[]
+    i6: JUMP -> B5                                       ; origin=continuing arm; synthetic
+  B5: normal=[] exceptional=[]
+    i7: %t4 = Caddi n_274, 2                             ; Cmm machine type=Int; origin=Cop {examples/control_flow.ml:8,4-9}
+    i8: RET %t4                                          ; origin=Tail result; synthetic
+  B6: normal=[] exceptional=[]
+    i13: RET 85                                           ; origin=Tail result; synthetic
+  B7: normal=[] exceptional=[]
+    i14: Craise(Raise_reraise) exn_281                    ; Cmm machine type=Void; origin=Cop
+
+function camlControl_flow__switch_275 (x_277:Val)
+  ; Cop accounting: emitted=6 dead=0 total=6
+  B0: normal=[B1,B2] exceptional=[]
+    i0: %t1 = Ccmpa(Clt) 7, x_277                        ; Cmm machine type=Int; origin=Cop
+    i1: BR %t1 -> B1,B2                                  ; origin=Cifthenelse
+  B1: normal=[] exceptional=[]
+    i2: RET 95                                           ; origin=Tail result; synthetic
+  B2: normal=[] exceptional=[]
+    i3: %t2 = Cor x_277, 1                               ; Cmm machine type=Int; origin=Cop {examples/control_flow.ml:13,4-5}
+    i4: %t3 = Clsl %t2, 2                                ; Cmm machine type=Int; origin=Cop {examples/control_flow.ml:13,4-5}
+    i5: %t4 = Cadda &camlControl_flow__4, %t3            ; Cmm machine type=Addr; origin=Cop {examples/control_flow.ml:13,4-5}
+    i6: %t5 = Cadda %t4, -4                              ; Cmm machine type=Addr; origin=Cop {examples/control_flow.ml:13,4-5}
+    i7: %t6 = Cload(Word_val,Mutable) %t5                ; Cmm machine type=Val; origin=Cop {examples/control_flow.ml:13,4-5}
+    i8: RET %t6                                          ; origin=Tail result; synthetic
+
+function camlControl_flow__entry ()
+  ; Cop accounting: emitted=5 dead=0 total=5
+  B0: normal=[] exceptional=[]
+    i0: Cstore(Word_val,Root_initialization) &camlControl_flow, &camlControl_flow__3 ; Cmm machine type=Void; origin=Cop
+    i1: %t1 = Cadda &camlControl_flow, 8                 ; Cmm machine type=Addr; origin=Cop
+    i2: Cstore(Word_val,Root_initialization) %t1, &camlControl_flow__2 ; Cmm machine type=Void; origin=Cop
+    i3: %t2 = Cadda &camlControl_flow, 16                ; Cmm machine type=Addr; origin=Cop
+    i4: Cstore(Word_val,Root_initialization) %t2, &camlControl_flow__1 ; Cmm machine type=Void; origin=Cop
+    i5: RET 1                                            ; origin=Tail result; synthetic

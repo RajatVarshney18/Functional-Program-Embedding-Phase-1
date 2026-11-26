@@ -1,0 +1,17 @@
+Tstr_value
+  binding
+    Tpat_var (bind square_plus_one/269) : int -> int
+    Texp_function : int -> int
+      case
+        Tpat_var (bind x/271) : int
+        Texp_let : int
+          binding
+            Tpat_var (bind y/272) : int
+            Texp_apply : int
+              Texp_ident (use Stdlib!.+) : int -> int -> int
+              Texp_ident (use x/271) : int
+              Texp_constant 1 : int
+          Texp_apply : int
+            Texp_ident (use Stdlib!.*) : int -> int -> int
+            Texp_ident (use y/272) : int
+            Texp_ident (use y/272) : int

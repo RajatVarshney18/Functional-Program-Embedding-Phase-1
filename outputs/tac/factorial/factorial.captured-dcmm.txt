@@ -1,0 +1,50 @@
+(data)
+(data
+ int 3063
+ "camlFactorial__2":
+ addr "camlFactorial__fact_rec_267"
+ int 72057594037927941)
+(data
+ int 3063
+ "camlFactorial__1":
+ addr "camlFactorial__fact_loop_269"
+ int 72057594037927941)
+(data int 2816 global "camlFactorial" "camlFactorial": int 1 int 1)
+(data
+ global "camlFactorial__gc_roots"
+ "camlFactorial__gc_roots":
+ addr "camlFactorial"
+ int 0)
+(function{examples/factorial.ml:1,17-65} camlFactorial__fact_rec_267
+     (n/268: val)
+ (if (<= n/268 3) 3
+   (+
+     (* (+ n/268 -1)
+       (>>s
+         (app{examples/factorial.ml:2,28-44} "camlFactorial__fact_rec_267"
+           (+ n/268 -2) val)
+         1))
+     1)))
+
+(function{examples/factorial.ml:4,14-93} camlFactorial__fact_loop_269
+     (n/271: val)
+ (let_mut acc/272: int 3
+   (let_mut i/273: int 5
+     (let bound/280 n/271
+       (catch
+         (if (> i/273 bound/280) (exit 1)
+           (catch rec (exit 2) with(2)
+             (assign acc/272 (+ (* (+ acc/272 -1) (>>s i/273 1)) 1))
+             (let *id_prev*/279 i/273 (assign i/273 (+ i/273 2))
+               (if (== *id_prev*/279 bound/280) (exit 1) []))
+             (exit 2)))
+       with(1) [])))
+   acc/272))
+
+(function camlFactorial__entry ()
+ (let clos/277 "camlFactorial__2"
+   (store val(root-init) "camlFactorial" clos/277))
+ (let fact_loop/269 "camlFactorial__1"
+   (store val(root-init) (+a "camlFactorial" 8) fact_loop/269))
+ 1)
+

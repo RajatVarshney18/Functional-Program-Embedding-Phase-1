@@ -1,0 +1,7 @@
+(setglobal Example__Example2!
+  (letrec
+    (factorial/269
+       (function n/270[int] : int
+         (catch (if (!= n/270 0) (exit 1) 1) with (1)
+           (* n/270 (apply factorial/269 (- n/270 1))))))
+    (makeblock 0 factorial/269)))

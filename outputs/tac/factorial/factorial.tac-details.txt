@@ -1,0 +1,59 @@
+; ordinary TAC; all type annotations below are Cmm machine types (not semantic types)
+
+function camlFactorial__fact_rec_267 (n_268:Val)
+  ; Cop accounting: emitted=7 dead=0 total=7
+  B0: normal=[B1,B2] exceptional=[]
+    i0: %t1 = Ccmpi(Cle) n_268, 3                        ; Cmm machine type=Int; origin=Cop {examples/factorial.ml:2,5-11}
+    i1: BR %t1 -> B1,B2                                  ; origin=Cifthenelse
+  B1: normal=[] exceptional=[]
+    i2: RET 3                                            ; origin=Tail result; synthetic
+  B2: normal=[] exceptional=[]
+    i3: %t2 = Caddi n_268, -2                            ; Cmm machine type=Int; origin=Cop {examples/factorial.ml:2,37-44}
+    i4: %t3 = Capply(result=Val) &camlFactorial__fact_rec_267, %t2 ; Cmm machine type=Val; origin=Cop {examples/factorial.ml:2,28-44}
+    i5: %t4 = Casr %t3, 1                                ; Cmm machine type=Int; origin=Cop {examples/factorial.ml:2,24-44}
+    i6: %t5 = Caddi n_268, -1                            ; Cmm machine type=Int; origin=Cop {examples/factorial.ml:2,24-44}
+    i7: %t6 = Cmuli %t5, %t4                             ; Cmm machine type=Int; origin=Cop {examples/factorial.ml:2,24-44}
+    i8: %t7 = Caddi %t6, 1                               ; Cmm machine type=Int; origin=Cop {examples/factorial.ml:2,24-44}
+    i9: RET %t7                                          ; origin=Tail result; synthetic
+
+function camlFactorial__fact_loop_269 (n_271:Val)
+  ; Cop accounting: emitted=7 dead=0 total=7
+  ; mutable: acc_272, i_273
+  B0: normal=[B2,B3] exceptional=[]
+    i0: acc_272 = COPY 3                                 ; Cmm machine type=Int; origin=Clet_mut initialization
+    i1: i_273 = COPY 5                                   ; Cmm machine type=Int; origin=Clet_mut initialization
+    i2: %t1 = Ccmpi(Cgt) i_273, n_271                    ; Cmm machine type=Int; origin=Cop
+    i3: BR %t1 -> B2,B3                                  ; origin=Cifthenelse
+  B1: normal=[B8] exceptional=[]
+    i19: JUMP -> B8                                       ; origin=continuing arm; synthetic
+  B2: normal=[B1] exceptional=[]
+    i4: JUMP -> B1                                       ; origin=Cexit
+  B3: normal=[B4] exceptional=[]
+    i5: JUMP -> B4                                       ; origin=Cexit
+  B4: normal=[B5,B6] exceptional=[]
+    i6: %t2 = Casr i_273, 1                              ; Cmm machine type=Int; origin=Cop {examples/factorial.ml:7,11-19}
+    i7: %t3 = Caddi acc_272, -1                          ; Cmm machine type=Int; origin=Cop {examples/factorial.ml:7,11-19}
+    i8: %t4 = Cmuli %t3, %t2                             ; Cmm machine type=Int; origin=Cop {examples/factorial.ml:7,11-19}
+    i9: %t5 = Caddi %t4, 1                               ; Cmm machine type=Int; origin=Cop {examples/factorial.ml:7,11-19}
+    i10: acc_272 = ASSIGN %t5                             ; Cmm machine type=Int; origin=Cassign
+    i11: *id_prev*_279 = COPY i_273                       ; Cmm machine type=Int; origin=Clet snapshot; synthetic
+    i12: %t6 = Caddi i_273, 2                             ; Cmm machine type=Int; origin=Cop
+    i13: i_273 = ASSIGN %t6                               ; Cmm machine type=Int; origin=Cassign
+    i14: %t7 = Ccmpi(Ceq) *id_prev*_279, n_271            ; Cmm machine type=Int; origin=Cop
+    i15: BR %t7 -> B5,B6                                  ; origin=Cifthenelse
+  B5: normal=[B1] exceptional=[]
+    i16: JUMP -> B1                                       ; origin=Cexit
+  B6: normal=[B7] exceptional=[]
+    i17: JUMP -> B7                                       ; origin=continuing arm; synthetic
+  B7: normal=[B4] exceptional=[]
+    i18: JUMP -> B4                                       ; origin=Cexit
+  B8: normal=[] exceptional=[]
+    i20: RET acc_272                                      ; origin=Tail result; synthetic
+
+function camlFactorial__entry ()
+  ; Cop accounting: emitted=3 dead=0 total=3
+  B0: normal=[] exceptional=[]
+    i0: Cstore(Word_val,Root_initialization) &camlFactorial, &camlFactorial__2 ; Cmm machine type=Void; origin=Cop
+    i1: %t1 = Cadda &camlFactorial, 8                    ; Cmm machine type=Addr; origin=Cop
+    i2: Cstore(Word_val,Root_initialization) %t1, &camlFactorial__1 ; Cmm machine type=Void; origin=Cop
+    i3: RET 1                                            ; origin=Tail result; synthetic

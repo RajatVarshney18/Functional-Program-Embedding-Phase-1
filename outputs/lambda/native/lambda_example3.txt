@@ -1,0 +1,10 @@
+(seq
+  (letrec
+    (fibonacci/269
+       (function n/270[int] : int
+         (if (<= n/270 1) n/270
+           (+ (apply fibonacci/269 (- n/270 1))
+             (apply fibonacci/269 (- n/270 2))))))
+    (setfield_ptr(root-init) 0 (global Example__Example3!) fibonacci/269))
+  0)
+

@@ -1,0 +1,65 @@
+
+cmm:
+(data)
+(data "camlControl_flow__4": int 23 int 35 int 47 int 63)
+(data
+ int 4087
+ "camlControl_flow__3":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlControl_flow__value_join_267")
+(data
+ int 3063
+ "camlControl_flow__2":
+ addr "camlControl_flow__handle_272"
+ int 72057594037927941)
+(data
+ int 3063
+ "camlControl_flow__1":
+ addr "camlControl_flow__switch_275"
+ int 72057594037927941)
+(data
+ int 3840
+ global "camlControl_flow"
+ "camlControl_flow":
+ int 1
+ int 1
+ int 1)
+(data
+ global "camlControl_flow__gc_roots"
+ "camlControl_flow__gc_roots":
+ addr "camlControl_flow"
+ int 0)
+(function{examples/control_flow.ml:1,15-68} camlControl_flow__value_join_267
+     (b/269: val x/270: val)
+ (let y/271 (if (!= b/269 1) (+ x/270 4) (+ x/270 -6))
+   (+ (* (+ y/271 -1) (>>s y/271 1)) 1)))
+
+(function{examples/control_flow.ml:5,11-88} camlControl_flow__handle_272
+     (n/274: val)
+ (try
+   (if (< n/274 1)
+     (seq
+       (raise{examples/control_flow.ml:7,18-33}
+         (load_mut val (+a "camlStdlib" 56)))
+       [])
+     [])
+   (+ n/274 2)
+ with exn/281
+   (if (== exn/281 (load_mut val (+a "camlStdlib" 56))) 85 (reraise exn/281))))
+
+(function{examples/control_flow.ml:11,11-89} camlControl_flow__switch_275
+     (x/277: val)
+ (if (<a 7 x/277) 95
+   (load_mut val (+a (+a "camlControl_flow__4" (<< (or x/277 1) 2)) -4))))
+
+(function camlControl_flow__entry ()
+ (let value_join/267 "camlControl_flow__3"
+   (store val(root-init) "camlControl_flow" value_join/267))
+ (let handle/272 "camlControl_flow__2"
+   (store val(root-init) (+a "camlControl_flow" 8) handle/272))
+ (let switch/275 "camlControl_flow__1"
+   (store val(root-init) (+a "camlControl_flow" 16) switch/275))
+ 1)
+
+(data)

@@ -1,0 +1,8 @@
+(seq
+  (let
+    (square_plus_one/269 =
+       (function x/271[int] : int
+         (let (y/272 =[int] (+ x/271 1)) (* y/272 y/272))))
+    (setfield_ptr(root-init) 0 (global Example!) square_plus_one/269))
+  0)
+

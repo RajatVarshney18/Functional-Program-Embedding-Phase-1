@@ -1,0 +1,24 @@
+Tstr_value rec
+  binding
+    Tpat_var (bind factorial/269) : int -> int
+    Texp_function : int -> int
+      case
+        Tpat_var (bind n/270) : int
+        Texp_match : int
+          Texp_ident (use n/270) : int
+          case
+            Tpat_value : int
+              Tpat_constant 0 : int
+            Texp_constant 1 : int
+          case
+            Tpat_value : int
+              Tpat_any (wildcard) : int
+            Texp_apply : int
+              Texp_ident (use Stdlib!.*) : int -> int -> int
+              Texp_ident (use n/270) : int
+              Texp_apply : int
+                Texp_ident (use factorial/269) : int -> int
+                Texp_apply : int
+                  Texp_ident (use Stdlib!.-) : int -> int -> int
+                  Texp_ident (use n/270) : int
+                  Texp_constant 1 : int

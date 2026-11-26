@@ -1,0 +1,45 @@
+; OCaml 4.14.2 structured Cmm; parameter annotations are Cmm machine types
+
+Cdata
+
+Cdata
+  Cint 3063
+  Cdefine_symbol camlSquare_plus_one__1
+  Csymbol_address camlSquare_plus_one__square_plus_one_267
+  Cint 72057594037927941
+
+Cdata
+  Cint 1792
+  Cglobal_symbol camlSquare_plus_one
+  Cdefine_symbol camlSquare_plus_one
+  Cint 1
+
+Cdata
+  Cglobal_symbol camlSquare_plus_one__gc_roots
+  Cdefine_symbol camlSquare_plus_one__gc_roots
+  Csymbol_address camlSquare_plus_one
+  Cint 0
+
+Cfunction camlSquare_plus_one__square_plus_one_267 (x_269: Val) {examples/square_plus_one.ml:1,20-64}
+  Clet y_270
+    Cop Caddi {examples/square_plus_one.ml:2,10-15}
+      Cvar x_269
+      Cconst_int 2
+    Cop Caddi {examples/square_plus_one.ml:3,2-7}
+      Cop Cmuli {examples/square_plus_one.ml:3,2-7}
+        Cop Caddi {examples/square_plus_one.ml:3,2-7}
+          Cvar y_270
+          Cconst_int -1
+        Cop Casr {examples/square_plus_one.ml:3,2-7}
+          Cvar y_270
+          Cconst_int 1
+      Cconst_int 1
+
+Cfunction camlSquare_plus_one__entry ()
+  Csequence
+    Clet square_plus_one_267
+      Cconst_symbol camlSquare_plus_one__1
+      Cop Cstore(Word_val,Root_initialization)
+        Cconst_symbol camlSquare_plus_one
+        Cvar square_plus_one_267
+    Cconst_int 1
