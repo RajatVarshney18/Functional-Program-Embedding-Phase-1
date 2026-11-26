@@ -18,11 +18,15 @@ The first command builds a private compiler if necessary; it preserves the
 installed opam switch. The existing Typedtree/Lambda tools below remain usable.
 
 TAC reports use an LLVM-like layout with `define`, `%values`, `@symbols`, labeled
-blocks, and machine types beside operations. For example, `%y_270 = add Int
+blocks, and machine types beside operations. For example, `%y_270 = Caddi Int
 %x_269, 2` has result machine type `Int`. Each instruction ID links conceptually
 to the same ID in the companion `.tac-details.txt` report, which retains the
 original Cmm operation, debug locations, and lowering origin. The notation is
 ordinary Cmm TAC, not LLVM IR or SSA.
+Opcodes retain the Cmm constructor names (`Caddi`, `Cmuli`, `Capply`, etc.);
+predicates and other attributes are separate so a later entity vocabulary can
+reuse these canonical operation names. Structural operations use `COPY`, `BR`,
+`JUMP`, `RET`, and the other names stored in the TAC records.
 
 The first experiment follows `square_plus_one` from OCaml source into the compiler's Typedtree. Use OCaml **4.14.2** for every dump so we can compare identifiers, source spans, and compiler representations across stages. The function computes `(x + 1) * (x + 1)`.
 

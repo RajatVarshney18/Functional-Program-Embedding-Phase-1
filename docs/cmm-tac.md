@@ -47,41 +47,43 @@ in braces, `%` names identify local values, `@` names identify symbols, and
 ```text
 define @camlSquare_plus_one__square_plus_one_267(Val %x_269) {
 bb0:
-  %y_270 = add Int %x_269, 2       ; i0
-  %t1 = ashr Int %y_270, 1         ; i1
-  %t2 = add Int %y_270, -1         ; i2
-  %t3 = mul Int %t2, %t1           ; i3
-  %t4 = add Int %t3, 1            ; i4
-  ret Int %t4                     ; i5 synthetic
+  %y_270 = Caddi Int %x_269, 2       ; i0
+  %t1 = Casr Int %y_270, 1         ; i1
+  %t2 = Caddi Int %y_270, -1         ; i2
+  %t3 = Cmuli Int %t2, %t1           ; i3
+  %t4 = Caddi Int %t3, 1            ; i4
+  RET Int %t4                     ; i5 synthetic
 }
 ```
 
-The type after an operation is its **result Cmm machine type**. Thus `add Int`
+The type after an operation is its **result Cmm machine type**. Thus `Caddi Int`
 can read `%x_269`, whose parameter machine type is `Val`. This is our readable
 Cmm notation, not LLVM's operand typing rules, and the file is not input to
 `llvm-as`. Comparisons still produce Cmm `Int`, not an invented LLVM `i1`.
-`ret` and conditional `br` show the operand's machine type. No function return
-type is invented: Cmm's `fundecl` carries parameter types, while each `ret`
+`RET` and conditional `BR` show the operand's machine type. No function return
+type is invented: Cmm's `fundecl` carries parameter types, while each `RET`
 displays the type of the value actually being returned. Multi-component types
 are printed as `{Int,Float}`, and an empty type is printed as `Void`.
 
-Common spellings are `add` for `Caddi`, `mul` for `Cmuli`, `ashr` for `Casr`,
-`icmp sle` for `Ccmpi Cle`, and `call Val @callee(...)` for a call returning
-`Val`. Address and floating-point operations have distinct names. Memory
+Operation names are the canonical Cmm constructors: `Caddi`, `Cmuli`, `Casr`,
+and `Capply Val @callee(...)`, for example. Comparisons retain their predicates
+as separate attributes: `Ccmpi Int %n, 3 [pred=Cle]`. Address and floating-point
+operations retain their distinct `Ccmpa`/`Ccmpf` names. Memory
 operations retain their chunk/mutability/initialization attributes and Cmm
 operand order (a store's address precedes its value). Float comparison
-predicates use Cmm meanings, with `nlt` denoting the negation of less-than, etc.
+predicates use their original Cmm names, with `CFnlt` denoting the negation of
+less-than, etc.
 
 Control flow is explicit:
 
 ```text
-br Int %t1, label %bb1, label %bb2
-br label %bb3
-raise Void %exn [Raise_regular] unwind label %bb2
+BR Int %t1, label %bb1, label %bb2
+JUMP label %bb3
+Craise Void %exn [Raise_regular] unwind label %bb2
 ```
 
 Conditional branches use a nonzero test; the first target is true and the
-second is false. `switch` lists every selector index and target on separate
+second is false. `SWITCH` lists every selector index and target on separate
 lines. `unwind` names the exceptional target of the particular operation; for
 a call, normal execution continues at the next instruction. Block comments
 list normal and exceptional predecessors separately. Handler inputs and
@@ -93,6 +95,31 @@ Look up the function symbol and instruction ID, such as `i0`, to see the exact
 Cmm constructor, source location, machine type, and lowering origin. The main
 listing keeps IDs and synthetic markers beside instructions. Detailed reports
 also retain operation counts and explicit normal/exceptional successor lists.
+
+## Canonical opcodes for a later entity vocabulary
+
+Both listings use the same opcode names stored in `Tac.instruction.opcode`.
+The readable printer no longer translates `Caddi` to `add` or `Cmuli` to `mul`.
+Types and operation attributes remain separate from the opcode. For example:
+
+```text
+%t1 = Ccmpi Int %n, 3 [pred=Cle]
+```
+
+A later entity exporter could encode this as an opcode entity `Ccmpi`, a
+machine-type entity `Int`, and a predicate entity `Cle`, with operands and their
+positions represented separately. This avoids creating an opcode for every
+combination of type, predicate, variable name, and literal. Load/store chunks,
+mutability, and call attributes can likewise have separate features. The
+existing `cmm_operation` field preserves the structured constructor payload;
+an exporter should consume the records, not parse the printed text.
+
+Lowering-generated operations have their own names: `COPY`, `ASSIGN`, `TUPLE`,
+`BR`, `JUMP`, `SWITCH`, and `RET`. Not every Cmm expression constructor is an
+operation: `Clet`, `Csequence`, and control structures become bindings, ordering,
+and control flow. The current form remains ordinary TAC. SSA construction and
+any phi entities are later work, as is the vocabulary exporter. Future semantic
+type entities must remain distinct from the machine types recorded here.
 
 ## Compiler and capture
 
@@ -148,12 +175,12 @@ directly. Cmm has already expanded the multiplication into tagged arithmetic.
 
 | TAC instruction | Cmm operation or structural step |
 | --- | --- |
-| `%y_270 = add Int %x_269, 2 ; i0` | Initializer of `Clet y_270`; the reachable `Cop Caddi` writes the binding directly. |
-| `%t1 = ashr Int %y_270, 1 ; i1` | Right operand of the nested multiplication, evaluated first. |
-| `%t2 = add Int %y_270, -1 ; i2` | Left operand of the multiplication, evaluated second. |
-| `%t3 = mul Int %t2, %t1 ; i3` | The multiplication, with operands restored to their original left/right positions. |
-| `%t4 = add Int %t3, 1 ; i4` | The outer addition in Cmm. |
-| `ret Int %t4 ; i5 synthetic` | Synthetic terminator introduced because the function body starts in `Tail` context. No Cmm `Cop` corresponds to it. |
+| `%y_270 = Caddi Int %x_269, 2 ; i0` | Initializer of `Clet y_270`; the reachable `Cop Caddi` writes the binding directly. |
+| `%t1 = Casr Int %y_270, 1 ; i1` | Right operand of the nested multiplication, evaluated first. |
+| `%t2 = Caddi Int %y_270, -1 ; i2` | Left operand of the multiplication, evaluated second. |
+| `%t3 = Cmuli Int %t2, %t1 ; i3` | The multiplication, with operands restored to their original left/right positions. |
+| `%t4 = Caddi Int %t3, 1 ; i4` | The outer addition in Cmm. |
+| `RET Int %t4 ; i5 synthetic` | Synthetic terminator introduced because the function body starts in `Tail` context. No Cmm `Cop` corresponds to it. |
 
 On the observed 64-bit target, an OCaml integer `n` is represented by
 `2*n + 1`. If the input value is `X = 2*x + 1`, adding `2` produces the
@@ -165,7 +192,7 @@ arithmetic is subject to the target's finite integer width.
 
 All five operation instructions retain the compiler's debug locations, displayed
 in the companion `.tac-details.txt` report. `i0` points to line 2; `i1` through
-`i4` point to line 3. `ret` has no
+`i4` point to line 3. `RET` has no
 invented source location. Their result machine types are `Int`, which describes
 register/GC treatment; it is not proof of an OCaml semantic `int` type.
 The unit's separate `entry` function stores its closure with

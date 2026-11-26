@@ -86,7 +86,7 @@ let tac_details fs =
 
 (* LLVM-like presentation of ordinary Cmm TAC, not LLVM syntax or SSA.
    The type after an operation is its RESULT machine type. In particular,
-   [add Int] can consume a parameter whose Cmm machine type is Val. *)
+   [Caddi Int] can consume a parameter whose Cmm machine type is Val. *)
 let ir_name prefix name =
   let simple = String.length name > 0 && String.for_all (function
     | 'a'..'z' | 'A'..'Z' | '0'..'9' | '_' | '.' | '$' | '-' -> true
@@ -114,28 +114,9 @@ let typed_operand f = function
   | operand -> ir_type (operand_type f operand) ^ " " ^ ir_operand operand
 let label n = "%bb" ^ string_of_int n
 
-let integer_predicate = function
-  | Ceq -> "eq" | Cne -> "ne" | Clt -> "slt" | Cgt -> "sgt" | Cle -> "sle" | Cge -> "sge"
-let address_predicate = function
-  | Ceq -> "eq" | Cne -> "ne" | Clt -> "ult" | Cgt -> "ugt" | Cle -> "ule" | Cge -> "uge"
-let float_predicate = function
-  | CFeq -> "eq" | CFneq -> "neq" | CFlt -> "lt" | CFnlt -> "nlt"
-  | CFgt -> "gt" | CFngt -> "ngt" | CFle -> "le" | CFnle -> "nle"
-  | CFge -> "ge" | CFnge -> "nge"
-let mnemonic = function
-  | Capply _ -> "call" | Cextcall _ -> "extcall"
-  | Cload _ -> "load" | Cstore _ -> "store" | Calloc -> "alloc"
-  | Caddi -> "add" | Csubi -> "sub" | Cmuli -> "mul" | Cmulhi -> "mulhi"
-  | Cdivi -> "sdiv" | Cmodi -> "srem" | Cand -> "and" | Cor -> "or" | Cxor -> "xor"
-  | Clsl -> "shl" | Clsr -> "lshr" | Casr -> "ashr"
-  | Ccmpi p -> "icmp " ^ integer_predicate p
-  | Ccmpa p -> "acmp " ^ address_predicate p
-  | Ccmpf p -> "fcmp " ^ float_predicate p
-  | Caddv -> "add_val" | Cadda -> "add_addr"
-  | Cnegf -> "fneg" | Cabsf -> "fabs" | Caddf -> "fadd" | Csubf -> "fsub"
-  | Cmulf -> "fmul" | Cdivf -> "fdiv" | Cfloatofint -> "float_of_int" | Cintoffloat -> "int_of_float"
-  | Craise _ -> "raise" | Ccheckbound -> "checkbound" | Copaque -> "opaque"
 let operation_attributes = function
+  | Ccmpi p | Ccmpa p -> " [pred=" ^ O.comparison p ^ "]"
+  | Ccmpf p -> " [pred=" ^ O.float_comparison p ^ "]"
   | Cload (c,m) -> " [chunk=" ^ O.chunk c ^ ", " ^ O.mutability m ^ "]"
   | Cstore (c,k) -> " [chunk=" ^ O.chunk c ^ ", " ^ O.initialization k ^ "]"
   | Cextcall (_,_,args,alloc) -> " [abi_args=" ^
@@ -143,7 +124,7 @@ let operation_attributes = function
       (if alloc then ", alloc]" else ", noalloc]")
   | Craise k -> " [" ^ O.raise_kind k ^ "]"
   | Capply _ | Calloc | Caddi | Csubi | Cmuli | Cmulhi | Cdivi | Cmodi | Cand | Cor | Cxor
-  | Clsl | Clsr | Casr | Ccmpi _ | Ccmpa _ | Ccmpf _ | Caddv | Cadda | Cnegf | Cabsf
+  | Clsl | Clsr | Casr | Caddv | Cadda | Cnegf | Cabsf
   | Caddf | Csubf | Cmulf | Cdivf | Cfloatofint | Cintoffloat | Ccheckbound | Copaque -> ""
 
 let ir_instruction f (b:Tac.block) (i:Tac.instruction) =
@@ -156,18 +137,18 @@ let ir_instruction f (b:Tac.block) (i:Tac.instruction) =
           | Capply _, callee::args -> ir_operand callee ^ "(" ^ String.concat ", " (List.map ir_operand args) ^ ")"
           | Cextcall (name,_,_,_), _ -> global name ^ "(" ^ args ^ ")"
           | _ -> args in
-        lhs ^ mnemonic op ^ " " ^ result_type ^ (if arguments="" then "" else " " ^ arguments) ^ operation_attributes op
+        lhs ^ i.opcode ^ " " ^ result_type ^ (if arguments="" then "" else " " ^ arguments) ^ operation_attributes op
     | None -> match i.opcode, i.operands, b.normal_successors with
-        | "RET", [arg], _ -> "ret " ^ typed_operand f arg
-        | "JUMP", _, [target] -> "br label " ^ label target
+        | "RET", [arg], _ -> "RET " ^ typed_operand f arg
+        | "JUMP", _, [target] -> "JUMP label " ^ label target
         | "BR", [condition], [yes;no] ->
-            "br " ^ typed_operand f condition ^ ", label " ^ label yes ^ ", label " ^ label no
+            "BR " ^ typed_operand f condition ^ ", label " ^ label yes ^ ", label " ^ label no
         | "SWITCH", [scrutinee], _ ->
             let targets=Option.get i.switch_targets in
-            "switch " ^ typed_operand f scrutinee ^ " [\n" ^
+            "SWITCH " ^ typed_operand f scrutinee ^ " [\n" ^
               String.concat "\n" (List.mapi (fun index target -> Printf.sprintf "    %d: label %s" index (label target)) targets) ^
               "\n  ]"
-        | ("COPY" | "ASSIGN" | "TUPLE"), _, _ -> lhs ^ String.lowercase_ascii i.opcode ^ " " ^ result_type ^ " " ^ args
+        | ("COPY" | "ASSIGN" | "TUPLE"), _, _ -> lhs ^ i.opcode ^ " " ^ result_type ^ " " ^ args
         | _ -> failwith ("unknown structural TAC instruction: " ^ i.opcode) in
   result ^ (match i.exceptional_targets with
     | [] -> ""
