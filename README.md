@@ -1,7 +1,7 @@
 # Functional Program Embedding, Phase 1
 
 The structured **OCaml 4.14.2 Cmm → TAC phase is implemented and tested**.
-From the WSL terminal in this folder, run:
+From the terminal in this folder, run:
 
 ```bash
 ./extract_cmm.sh examples/square_plus_one.ml
@@ -14,6 +14,7 @@ Open `examples/square_plus_one.ml`,
 The [implementation and walkthrough](docs/cmm-tac.md) explain every instruction,
 compiler capture, tests, version differences, and later provenance attachment
 points. `outputs/tac/test-results.txt` records the completed validation run.
+
 The first command builds a private compiler if necessary; it preserves the
 installed opam switch. The existing Typedtree/Lambda tools below remain usable.
 
